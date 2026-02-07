@@ -6,6 +6,7 @@ import path from "path";
 
 const app = express();
 
+
 app.post("/process-parcels", async (_req, res) => {
   try {
     const xmlPath = path.join(
@@ -18,11 +19,10 @@ app.post("/process-parcels", async (_req, res) => {
     const rules = RuleConfigLoader.loadRules();
     const processor = new ParcelProcessor(rules);
 
-    const response = parcels.map((parcel, index) => {
+    const response = parcels.map((parcel) => {
       const routing = processor.process(parcel);
 
       return {
-        parcelRef: `PARCEL-${index + 1}`,
         recipient: parcel.recipient,
         weight: parcel.weight,
         value: parcel.value,
@@ -32,7 +32,7 @@ app.post("/process-parcels", async (_req, res) => {
 
     res.json(response);
   } catch (err) {
-    console.error(err);
+    console.error("Processing error:", err);
     res.status(500).json({ error: "Failed to process parcels" });
   }
 });
