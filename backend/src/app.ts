@@ -1,11 +1,12 @@
 import express from "express";
+import cors from "cors";
 import { XmlParser } from "./infrastructure/XmlParser";
 import { RuleConfigLoader } from "./infrastructure/RuleConfigLoader";
 import { ParcelProcessor } from "./domain/ParcelProcessor";
 import path from "path";
 
 const app = express();
-
+app.use(cors());
 
 app.post("/process-parcels", async (_req, res) => {
   try {
