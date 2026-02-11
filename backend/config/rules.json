@@ -6,5 +6,6 @@
     { "maxWeight": 1, "department": "Mail" },
     { "maxWeight": 10, "department": "Regular" },
     { "maxWeight": "INF", "department": "Heavy" }
-  ]
+  ],
+  "fragileLimit": 20
 }

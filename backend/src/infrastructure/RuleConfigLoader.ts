@@ -3,6 +3,7 @@ import path from "path";
 import { Rule } from "../domain/Rule";
 import { WeightRule } from "../domain/rules/WeightRule";
 import { InsuranceRule } from "../domain/rules/InsuranceRule";
+import { FragileRule } from "../domain/rules/FragileRule";
 
 export class RuleConfigLoader {
   static loadRules(): Rule[] {
@@ -28,6 +29,9 @@ export class RuleConfigLoader {
 
       rules.push(new WeightRule(maxWeight, rule.department));
     }
+
+    // Fragile rule
+    rules.push(new FragileRule(config.fragileLimit));
 
     return rules;
   }

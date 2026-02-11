@@ -7,6 +7,7 @@ export class ParcelProcessor{
     process(parcel : Parcel){
         let department : string | null = null;
         const approvals : string[] = [];
+        const flags: string[] = [];
 
         for(const rule of this.rules){
             const result = rule.apply(parcel);
@@ -21,10 +22,15 @@ export class ParcelProcessor{
             if(result.approvalRequired){
                 approvals.push(result.approvalRequired)
             }
+
+            if(result.flag){
+                flags.push(result.flag);
+            }
         }
         return {
             department,
-            approvals
+            approvals,
+            flags
         };
     }
 }
